@@ -982,7 +982,6 @@ h2 {
 .event-card:nth-child(3) { --card-background: #805896; --card-ink: #f7f0fc; }
 .event-card:nth-child(4) { --card-background: #63407c; --card-ink: #f7f0fc; }
 .event-card:nth-child(5) { --card-background: #422752; --card-ink: #f7f0fc; }
-.event-card:nth-child(6) { --card-background: #291835; --card-ink: #f7f0fc; }
 
 .event-card-number {
   position: absolute;
