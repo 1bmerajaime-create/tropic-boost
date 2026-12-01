@@ -27,7 +27,7 @@ jobs:
       - name: Prepare site bundle
         run: |
           mkdir -p _site/assets
-          cp index.html styles.css main.js language.js robots.txt sitemap.xml favicon.ico CNAME .nojekyll site.webmanifest _site/
+          cp index.html styles.css main.js hero-video.js language.js pedidos.html orders.css orders.js orders-config.js orders-bridge.js robots.txt sitemap.xml favicon.ico CNAME .nojekyll site.webmanifest _site/
           cp -R assets/* _site/assets/
 
       - name: Setup Pages

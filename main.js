@@ -1,6 +1,9 @@
 (() => {
+  window.TropicOrdersBridge?.refreshOrderLinks().catch(() => {});
+
   if (document.documentElement.classList.contains("is-loading")) {
     const percentage = document.getElementById("loader-percentage");
+    const sequenceDuration = 4700;
     const started = performance.now();
     let completed = false;
     let previous = -1;
@@ -8,16 +11,16 @@
       if (completed || !document.documentElement.classList.contains("is-loading")) return;
       const elapsed = now - started;
       // Follow the ingredient sequence, reserving completion for essential assets.
-      const value = Math.floor(elapsed <= 6200 ? elapsed / 6200 * 95 :
-        95 + 4 * (1 - Math.exp(-(elapsed - 6200) / 1200)));
+      const value = Math.floor(elapsed <= sequenceDuration ? elapsed / sequenceDuration * 95 :
+        95 + 4 * (1 - Math.exp(-(elapsed - sequenceDuration) / 1200)));
       if (percentage && value !== previous) percentage.textContent = `${value}%`;
       previous = value;
       requestAnimationFrame(countUp);
     };
     requestAnimationFrame(countUp);
     // Let the full ingredient sequence play while essential page assets load.
-    const sequence = new Promise((resolve) => setTimeout(resolve, 6200));
-    const images = [...document.querySelectorAll(".hero-bg, .header-logo")]
+    const sequence = new Promise((resolve) => setTimeout(resolve, sequenceDuration));
+    const images = [...document.querySelectorAll(".hero-bg img, .header-logo")]
       .map((image) => image.decode().catch(() => {}));
     const fonts = document.fonts?.ready || Promise.resolve();
     Promise.all([sequence, fonts, ...images]).then(() => {
