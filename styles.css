@@ -433,19 +433,11 @@ h2 {
 }
 
 /* —— Hero —— */
-.hero {
-  width: min(1240px, calc(100% - 1.25rem));
-  margin: 1rem auto 0;
-}
-
 .hero-stage {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  border-radius: var(--radius);
   overflow: hidden;
   background: var(--purple-deep);
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
-  border: 1px solid rgba(168, 85, 224, 0.2);
   mask-image: linear-gradient(to bottom, #000 78%, rgba(0, 0, 0, 0.88) 84%, rgba(0, 0, 0, 0.3) 95%, transparent);
 }
 
@@ -558,20 +550,7 @@ h2 {
   background-color: rgba(14, 6, 24, 0.72);
 }
 
-@media (max-width: 879px) {
-  .hero {
-    width: 100%;
-    margin: 0;
-  }
-
-  .hero-stage {
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-  }
-}
-
-@media (max-width: 600px), (max-width: 879px) and (orientation: portrait) {
+@media (min-width: 880px), (max-width: 600px), (orientation: portrait) {
   .hero-bg {
     aspect-ratio: auto;
     min-height: calc(100svh - var(--header-h));
@@ -581,7 +560,9 @@ h2 {
   .hero-bg > video {
     object-fit: cover;
   }
+}
 
+@media (max-width: 600px), (max-width: 879px) and (orientation: portrait) {
   .hero h1 {
     font-size: clamp(2.8rem, 12vw, 5.5rem);
   }
