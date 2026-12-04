@@ -3,7 +3,8 @@
 
   if (document.documentElement.classList.contains("is-loading")) {
     const percentage = document.getElementById("loader-percentage");
-    const sequenceDuration = 4700;
+    const sequenceDuration = 2400;
+    const percentageStep = 5;
     const started = performance.now();
     let completed = false;
     let previous = -1;
@@ -11,8 +12,8 @@
       if (completed || !document.documentElement.classList.contains("is-loading")) return;
       const elapsed = now - started;
       // Follow the ingredient sequence, reserving completion for essential assets.
-      const value = Math.floor(elapsed <= sequenceDuration ? elapsed / sequenceDuration * 95 :
-        95 + 4 * (1 - Math.exp(-(elapsed - sequenceDuration) / 1200)));
+      const progress = elapsed / sequenceDuration * 100;
+      const value = Math.min(100 - percentageStep, Math.floor(progress / percentageStep) * percentageStep);
       if (percentage && value !== previous) percentage.textContent = `${value}%`;
       previous = value;
       requestAnimationFrame(countUp);
@@ -27,7 +28,7 @@
       completed = true;
       if (percentage) percentage.textContent = "100%";
       // Give the final value a moment to register before the overlay fades.
-      setTimeout(() => window.dispatchEvent(new Event("tropic:ready")), 220);
+      setTimeout(() => window.dispatchEvent(new Event("tropic:ready")), 150);
     });
   } else {
     document.getElementById("site-loader")?.remove();

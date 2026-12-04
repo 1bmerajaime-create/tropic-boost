@@ -11,11 +11,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=47" />
-  <link rel="stylesheet" href="orders.css?v=20" />
-  <script src="language.js?v=27" defer></script>
+  <link rel="stylesheet" href="orders.css?v=24" />
+  <script src="language.js?v=29" defer></script>
   <script src="orders-config.js?v=3" defer></script>
   <script src="orders-bridge.js?v=3" defer></script>
-  <script src="orders.js?v=19" defer></script>
+  <script src="orders.js?v=27" defer></script>
   <script src="hero-video.js?v=1" defer></script>
 </head>
 <body class="order-page">
@@ -66,7 +66,10 @@
     <section id="order-custom" class="order-screen order-builder" hidden>
       <h1 class="order-title" data-i18n="order.customTitle">Tu bowl. Tus reglas.</h1>
       <div id="order-custom-options"></div>
-      <div class="order-builder-bottom"><span id="order-custom-total" role="status" aria-live="polite"></span><button type="button" class="btn btn-primary" id="order-custom-next" data-i18n="order.customNext">Continuar</button></div>
+      <div class="order-builder-bottom">
+        <span id="order-custom-total" role="status" aria-live="polite"></span>
+        <button type="button" class="btn btn-primary" id="order-custom-next" data-i18n="order.customNext">Continuar</button>
+      </div>
     </section>
     <section id="order-size" class="order-screen order-size-simple" hidden>
       <h1 class="order-title" data-i18n="order.chooseSize">Elige tu tamaño</h1>

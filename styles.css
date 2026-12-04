@@ -82,7 +82,7 @@ ul {
   background: var(--loader-background);
   background-image: radial-gradient(ellipse at center, var(--surface-2) 0%, transparent 70%);
   opacity: 1;
-  transition: opacity 0.4s ease, transform 0.4s ease;
+  transition: opacity 0.28s ease, transform 0.28s ease;
 }
 
 .is-loading .site-loader,
@@ -131,24 +131,24 @@ ul {
 }
 
 .loader-acai-fill {
-  animation: loader-step-ready 0.84s ease-in-out 0.19s both;
+  animation: loader-step-ready 0.41s ease-in-out 0.09s both;
 }
 
 .loader-acai-top {
-  animation: loader-step-ready 0.76s ease 0.27s both;
+  animation: loader-step-ready 0.38s ease 0.13s both;
 }
 
 .loader-ingredient {
-  animation: loader-ingredient-drop 0.72s ease-in-out both;
+  animation: loader-ingredient-drop 0.38s ease-in-out both;
 }
 
-.loader-granola { animation-delay: 1.18s; }
-.loader-bananas { animation-delay: 1.97s; }
-.loader-strawberries { animation-delay: 2.77s; }
+.loader-granola { animation-delay: 0.57s; }
+.loader-bananas { animation-delay: 1s; }
+.loader-strawberries { animation-delay: 1.43s; }
 
 .loader-peanut {
-  animation-delay: 3.57s;
-  animation-duration: 0.8s;
+  animation-delay: 1.88s;
+  animation-duration: 0.4s;
 }
 
 @keyframes loader-ingredient-drop {

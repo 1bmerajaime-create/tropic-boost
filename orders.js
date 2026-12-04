@@ -107,7 +107,10 @@
   custom[key]=input.checked?[...custom[key],input.value]:custom[key].filter(name=>name!==input.value);
   updateCustomTotal();
  });
- $('order-custom-next').addEventListener('click',()=>{if(product?.custom&&size){render();go(3);}});
+ $('order-custom-next').addEventListener('click',()=>{
+  if(step!==8||transition||!product?.custom||!size)return;
+  render();go(3);
+ });
  function go(next){
   if(transition)return;
   if(next<4&&!paidPreview&&paying)cancelPayment();
@@ -135,8 +138,13 @@
  $('order-back').addEventListener('click',()=>{
   if(transition)return;
   if(step===7){go(0);return;}
-  if(step===8){go(2);return;}
-  if(step===3&&product?.custom){go(8);return;}
+  if(step===8||(step===3&&product?.custom)){
+   size=null;
+   custom=freshCustom();
+   render();
+   go(2);
+   return;
+  }
   go(step-1);
  });
  bowlTrack.addEventListener('click',event=>{
